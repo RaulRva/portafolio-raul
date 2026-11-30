@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: "/work/:slug", destination: "/en/work/:slug", permanent: false },
+    ]
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
