@@ -79,7 +79,7 @@ export function About({ locale }: { locale: Locale }) {
           {copy.qualities.map((quality, index) => (
             <li
               key={quality}
-              className="flex gap-4 border-b border-ink/10 py-3 font-display text-lg tracking-[-0.03em] uppercase"
+              className="flex gap-4 border-b border-ink/10 py-3 font-display text-lg tracking-[0.06em] uppercase"
             >
               <span className="font-mono text-[11px] tracking-[0.14em] text-ink/40">
                 {String(index + 1).padStart(2, "0")}

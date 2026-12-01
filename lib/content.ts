@@ -3,7 +3,7 @@
  *
  * Replace demonstration projects in `projects` when real work is ready.
  * Set `portraitSrc` to "/portrait.jpg" after adding a photograph to /public.
- * Paste full https URLs into `contact.linkedin` and `contact.github`, or leave them empty.
+ * `contact.linkedin` is the public profile URL. The visible name is `contact.linkedinName`.
  */
 
 export const profile = {
@@ -139,11 +139,10 @@ export const roles: Role[] = [
     dates: "2023 — Present",
     title: "Full Stack Developer",
     focus: [
-      "Frontend for e-commerce stores",
-      "Public and private Shopify applications",
-      "Integrations with external systems through APIs and AWS",
-      "REST and GraphQL APIs",
-      "Backend and server integrations",
+      "Shopify themes and storefronts in Liquid, React and TypeScript",
+      "Public and private apps on the Admin API, with webhooks",
+      "Orders, products, stock, customers and tracking URLs synced to the ERP over REST, GraphQL and queues on Lambda and SQS",
+      "Checkout UI extensions, Cart Transform and Shopify Functions",
     ],
   },
   {
@@ -151,11 +150,28 @@ export const roles: Role[] = [
     dates: "2025 — Present",
     title: "Shopify POS Specialist",
     focus: [
-      "Installation, configuration and integration of Shopify POS hardware",
-      "Custom applications and extensions for Shopify POS",
-      "Integrations and tailored solutions for retail environments",
+      "Installation and configuration of Shopify POS hardware",
+      "POS UI extensions: checkout screen, receipts and gift cards",
+      "Paytef card terminals against POS, and the Tax Free app migrated to Polaris",
     ],
   },
+]
+
+export type Storefront = {
+  name: string
+  host: string
+  href: string
+  shot: string
+}
+
+export const storefronts: Storefront[] = [
+  { name: "GIGI Studios", host: "gigistudios.com", href: "https://gigistudios.com", shot: "/clients/gigi.png" },
+  { name: "ATLANT", host: "atlanteyewear.com", href: "https://atlanteyewear.com", shot: "/clients/atlant.png" },
+  { name: "Cold Culture", host: "coldcultureworldwide.com", href: "https://coldcultureworldwide.com", shot: "/clients/cold-culture.png" },
+  { name: "Simorra", host: "simorra.com", href: "https://simorra.com", shot: "/clients/simorra.png" },
+  { name: "HOKO", host: "hokosport.com", href: "https://hokosport.com", shot: "/clients/hoko.png" },
+  { name: "Hannun", host: "hannun.com", href: "https://hannun.com", shot: "/clients/hannun.png" },
+  { name: "NOIRFONCE", host: "noirfonce.eu", href: "https://noirfonce.eu", shot: "/clients/noirfonce.png" },
 ]
 
 export type PlateId = "storefront" | "integration" | "retail"
@@ -176,52 +192,53 @@ export const projects: Project[] = [
   {
     slug: "ecommerce-shopify",
     index: "01",
-    category: "E-commerce & Shopify",
-    title: "E-commerce & Shopify Development",
+    category: "Frontend",
+    title: "Shopify storefronts",
     summary:
-      "A plate reserved for storefront work: themes, shopping experiences and Shopify applications.",
+      "Frontend on seven Shopify shops: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun and NOIRFONCE.",
     description:
-      "This demonstration stands in for end-to-end commerce builds — the public interface, the Shopify application behind it, and a frontend that has to stay fast while it talks to the rest of the stack. No client is claimed here. The structure is ready for a real case study.",
+      "The public shop, in Liquid, React and TypeScript. Seven brands, one job: the storefront has to stay fast while it talks to checkout, the apps and the systems behind the theme.",
     focus: [
-      "Storefront experiences",
-      "Public and private Shopify applications",
-      "Theme and frontend engineering",
+      "Liquid themes and storefront UI",
+      "React and TypeScript on the storefront",
+      "GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun, NOIRFONCE",
     ],
-    stack: ["Shopify", "Liquid", "React", "Next.js", "TypeScript"],
+    stack: ["Shopify", "Liquid", "React", "TypeScript"],
     plate: "storefront",
   },
   {
     slug: "enterprise-integrations",
     index: "02",
     category: "System integrations",
-    title: "Enterprise System Integrations",
+    title: "ERP sync",
     summary:
-      "A plate reserved for the work of connecting Shopify with ERP and CRM systems.",
+      "One contract — orders, products, stock, customers and tracking URLs — against SAP, Business Central, Holded and AS/400.",
     description:
-      "This demonstration describes the kind of integration I build: REST and GraphQL contracts, webhooks, and AWS services — Lambda, DynamoDB, SQS — carrying data between a store and the systems around it. Figures, clients and outcomes will be added with a real project.",
+      "Shopify does not keep the books. Orders, products, stock, customers and the tracking URL move to SAP, Microsoft Dynamics 365 Business Central, Holded and AS/400 over REST, GraphQL, webhooks and queues on Lambda and SQS. Same payload, four systems.",
     focus: [
-      "ERP and CRM connections",
-      "REST and GraphQL contracts",
-      "Queues, webhooks and serverless handlers",
+      "Orders, products, stock, customers and tracking URLs",
+      "SAP, Business Central, Holded and AS/400",
+      "REST, GraphQL, webhooks, Lambda and SQS",
     ],
-    stack: ["Node.js", "Python", "AWS Lambda", "Amazon SQS", "DynamoDB", "GraphQL"],
+    stack: ["Node.js", "REST", "GraphQL", "Webhooks", "AWS Lambda", "Amazon SQS"],
     plate: "integration",
   },
   {
     slug: "shopify-pos-retail",
     index: "03",
-    category: "Shopify POS & retail",
-    title: "Shopify POS & Retail Solutions",
+    category: "Shopify POS",
+    title: "Shop floor",
     summary:
-      "A plate reserved for hardware, configuration and custom extensions on the shop floor.",
+      "POS hardware for SAIGU, Beatriz Furest, Polo Club and Maksu, plus the checkout screen, receipts, gift cards and Paytef.",
     description:
-      "This demonstration is the retail counterpart of the same practice: Shopify POS hardware in a physical store, the configuration around it, and the extensions that connect the counter to the systems behind the shop. It will be replaced by a real engagement.",
+      "The counter is the other end of the same stack. Shopify POS hardware installed and brought online for SAIGU (Barcelona, Mallorca and Bilbao), Beatriz Furest, Polo Club and Maksu. On the software side: a POS UI extension for the checkout screen, receipt templates and gift cards, Paytef card terminals with launch still pending, and the Tax Free app migrated to Polaris.",
     focus: [
-      "POS hardware installation and configuration",
-      "Custom POS extensions",
-      "Retail system integrations",
+      "POS hardware at SAIGU, Beatriz Furest, Polo Club and Maksu",
+      "Checkout screen, receipt templates and gift cards",
+      "Paytef terminals, launch still pending",
+      "Tax Free app migrated to Polaris",
     ],
-    stack: ["Shopify POS", "Shopify", "Custom extensions", "APIs", "Retail hardware"],
+    stack: ["Shopify POS", "POS UI extensions", "Paytef", "Polaris"],
     plate: "retail",
   },
 ]
@@ -234,12 +251,12 @@ export const contact = {
   email: "raulriveranava10@gmail.com",
   phoneDisplay: "+34 640 537 095",
   phoneHref: "tel:+34640537095",
-  linkedin: "",
-  github: "",
+  linkedin: "https://www.linkedin.com/in/raul-rivera-navarrete-0a8196269",
+  linkedinName: "Raul Rivera Navarrete",
 } as const
 
 /** Public path of a portrait in /public, or null until the photograph exists. */
-export const portraitSrc: string | null = null
+export const portraitSrc: string | null = "/portrait.jpg"
 
 export const nav = [
   { id: "about", label: "About" },

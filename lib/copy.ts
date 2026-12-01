@@ -10,8 +10,10 @@ import {
   qualities,
   roles,
   stackLine,
+  storefronts,
   type PlateId,
   type Project,
+  type Storefront,
 } from "@/lib/content"
 import type { Locale } from "@/lib/locale"
 
@@ -64,6 +66,16 @@ export type Copy = {
     note: string
     company: string
     roles: { index: string; dates: string; title: string; focus: string[] }[]
+    scope: string
+    openSite: string
+    capture: string
+    groups: {
+      index: string
+      title: string
+      note: string
+      sites: Storefront[]
+      items: { system: string; detail: string }[]
+    }[]
   }
   projectsIntro: { kicker: string; line1: string; accent: string; lede: string; open: string }
   projects: Project[]
@@ -186,21 +198,88 @@ const en: Copy = {
       title: role.title,
       focus: [...role.focus],
     })),
+    scope: "Scope",
+    openSite: "Open site",
+    capture: "Homepage capture. The shop does not allow an embedded frame.",
+    groups: [
+      {
+        index: "01",
+        title: "Frontend web",
+        note: "Storefronts in Liquid, React and TypeScript.",
+        sites: storefronts.map((site) => ({ ...site })),
+        items: [],
+      },
+      {
+        index: "02",
+        title: "Backend",
+        note: "On the ERP, the same contract: orders, products, stock, customers and tracking URLs.",
+        sites: [],
+        items: [
+          { system: "SAP", detail: "Orders, products, stock, customers and tracking URLs." },
+          {
+            system: "Microsoft Dynamics 365 Business Central",
+            detail: "Orders, products, stock, customers and tracking URLs.",
+          },
+          { system: "B2B middleware", detail: "Orders and customer codes, synced with the B2B middleware." },
+          { system: "Splio", detail: "Abandoned Shopify carts, sent to Splio." },
+          { system: "Holded", detail: "Orders, products, stock, customers and tracking URLs." },
+          { system: "ICP", detail: "Pickup points exposed in checkout." },
+          { system: "AS/400", detail: "Orders, products, stock, customers and tracking URLs." },
+        ],
+      },
+      {
+        index: "03",
+        title: "Apps / POS",
+        note: "POS hardware, checkout-screen extensions and Shopify apps.",
+        sites: [],
+        items: [
+          {
+            system: "Hardware installation",
+            detail:
+              "Shopify POS hardware installed and brought online for SAIGU (Barcelona, Mallorca and Bilbao), Beatriz Furest, Polo Club and Maksu.",
+          },
+          {
+            system: "Shopify POS",
+            detail: "POS UI extension for the checkout screen, receipt templates and gift cards.",
+          },
+          {
+            system: "Paytef + Shopify POS",
+            detail: "Card-terminal integration with Shopify POS. Launch still pending.",
+          },
+          {
+            system: "Tax Free app",
+            detail: "App migrated to Polaris, then kept under maintenance.",
+          },
+          {
+            system: "Checkout extensions",
+            detail: "Checkout UI extensions: fields, messages and validation outside the theme.",
+          },
+          {
+            system: "Cart transforms",
+            detail: "Cart Transform API: bundles, line-item prices and grouping before payment.",
+          },
+          {
+            system: "Shopify Functions",
+            detail: "Discount, delivery customization and payment customization functions.",
+          },
+        ],
+      },
+    ],
   },
   projectsIntro: {
     kicker: "Selected work",
-    line1: "Conceptual",
-    accent: "plates.",
-    lede: "Three drawings reserved for real projects. They describe the kind of system, not a client engagement. Each one opens as a case-study page you can replace.",
+    line1: "Three",
+    accent: "cases.",
+    lede: "Storefronts, the ERP contract, and the shop floor. Each one opens as a case.",
     open: "Open",
   },
   projects: projects.map((project) => ({ ...project, focus: [...project.focus], stack: [...project.stack] })),
   plates: {
-    storefront: { title: "E-commerce & Shopify", code: "PLATE 01  /  STOREFRONT" },
-    integration: { title: "Enterprise integrations", code: "PLATE 02  /  SIGNAL BUS" },
-    retail: { title: "Shopify POS & retail", code: "PLATE 03  /  COUNTER" },
+    storefront: { title: "Shopify storefronts", code: "CASE 01  /  STOREFRONT" },
+    integration: { title: "ERP sync", code: "CASE 02  /  SIGNAL BUS" },
+    retail: { title: "Shop floor", code: "CASE 03  /  COUNTER" },
   },
-  plateMark: "CONCEPTUAL",
+  plateMark: "CASE",
   lab: {
     kicker: "Laboratory",
     line1: "Signal",
@@ -232,15 +311,14 @@ const en: Copy = {
   footer: "Full stack / Shopify POS",
   work: {
     index: "Index",
-    plate: "Plate",
-    conceptual: "Conceptual demonstration",
+    plate: "Case",
+    conceptual: "Case study",
     category: "Category",
-    reserves: "What this plate reserves",
+    reserves: "Scope",
     stack: "Stack",
-    disclaimer:
-      "No client, metric or outcome is attached to this page. It is a slot in the portfolio — a drawing of the work, ready to be exchanged for a real case study.",
-    all: "← All plates",
-    next: "Next plate",
+    disclaimer: "Delivered at Jungle Rocket. The drawing is the plate; the text is the engagement.",
+    all: "← All cases",
+    next: "Next case",
     nav: "Project",
   },
   notFound: {
@@ -392,11 +470,10 @@ const es: Copy = {
         dates: "2023 — Actualidad",
         title: "Desarrollador full stack",
         focus: [
-          "Frontend para tiendas de comercio electrónico",
-          "Aplicaciones públicas y privadas de Shopify",
-          "Integraciones con sistemas externos mediante APIs y AWS",
-          "APIs REST y GraphQL",
-          "Backend e integraciones de servidor",
+          "Temas y storefront en Liquid, React y TypeScript",
+          "Apps públicas y privadas sobre la Admin API, con webhooks",
+          "Pedidos, productos, stock, clientes y URL de seguimiento contra el ERP, por REST, GraphQL y colas en Lambda y SQS",
+          "Checkout UI extensions, Cart Transform y Shopify Functions",
         ],
       },
       {
@@ -404,34 +481,101 @@ const es: Copy = {
         dates: "2025 — Actualidad",
         title: "Especialista en Shopify POS",
         focus: [
-          "Instalación, configuración e integración de hardware Shopify POS",
-          "Aplicaciones y extensiones a medida para Shopify POS",
-          "Integraciones y soluciones a medida para entornos de retail",
+          "Instalación y configuración del hardware de Shopify POS",
+          "Extensiones de POS: pantalla de caja, recibos y tarjetas regalo",
+          "Datáfonos Paytef contra el POS, y la app Tax Free migrada a Polaris",
+        ],
+      },
+    ],
+    scope: "Ámbito",
+    openSite: "Abrir sitio",
+    capture: "Captura de la portada. La tienda no permite incrustar el sitio.",
+    groups: [
+      {
+        index: "01",
+        title: "Desarrollo web frontend",
+        note: "Storefront en Liquid, React y TypeScript.",
+        sites: storefronts.map((site) => ({ ...site })),
+        items: [],
+      },
+      {
+        index: "02",
+        title: "Backend",
+        note: "En el ERP, el mismo contrato: pedidos, productos, stock, clientes y URL de seguimiento.",
+        sites: [],
+        items: [
+          { system: "SAP", detail: "Pedidos, productos, stock, clientes y URL de seguimiento." },
+          {
+            system: "Microsoft Dynamics 365 Business Central",
+            detail: "Pedidos, productos, stock, clientes y URL de seguimiento.",
+          },
+          { system: "Middleware B2B", detail: "Pedidos y códigos de cliente, sincronizados con el middleware." },
+          { system: "Splio", detail: "Carritos abandonados de Shopify, enviados a Splio." },
+          { system: "Holded", detail: "Pedidos, productos, stock, clientes y URL de seguimiento." },
+          { system: "ICP", detail: "Puntos de recogida expuestos en el checkout." },
+          { system: "AS/400", detail: "Pedidos, productos, stock, clientes y URL de seguimiento." },
+        ],
+      },
+      {
+        index: "03",
+        title: "Apps / POS",
+        note: "Hardware de POS, extensiones de caja y apps de Shopify.",
+        sites: [],
+        items: [
+          {
+            system: "Montaje de hardware",
+            detail:
+              "Hardware de Shopify POS instalado y puesto en marcha en SAIGU (Barcelona, Mallorca y Bilbao), Beatriz Furest, Polo Club y Maksu.",
+          },
+          {
+            system: "Shopify POS",
+            detail: "Extensión de la pantalla de caja, plantillas de recibo y tarjetas regalo.",
+          },
+          {
+            system: "Paytef + Shopify POS",
+            detail: "Integración del datáfono con Shopify POS. Puesta en marcha pendiente.",
+          },
+          {
+            system: "App Tax Free",
+            detail: "Migración de la app a Polaris y mantenimiento.",
+          },
+          {
+            system: "Extensiones de checkout",
+            detail: "Checkout UI extensions: campos, mensajes y validaciones fuera del tema.",
+          },
+          {
+            system: "Cart transforms",
+            detail: "Cart Transform API: packs, precios de línea y agrupación antes del pago.",
+          },
+          {
+            system: "Shopify Functions",
+            detail: "Functions de descuento, delivery customization y payment customization.",
+          },
         ],
       },
     ],
   },
   projectsIntro: {
     kicker: "Trabajo",
-    line1: "Láminas",
-    accent: "conceptuales.",
-    lede: "Tres dibujos reservados para proyectos reales. Describen el tipo de sistema, no un encargo de cliente. Cada uno abre una página de caso que puedes sustituir.",
+    line1: "Tres",
+    accent: "casos.",
+    lede: "Escaparates, el contrato con el ERP y la tienda física. Cada uno abre un caso.",
     open: "Abrir",
   },
   projects: [
     {
       slug: "ecommerce-shopify",
       index: "01",
-      category: "Comercio y Shopify",
-      title: "Desarrollo de comercio y Shopify",
+      category: "Frontend",
+      title: "Escaparates Shopify",
       summary:
-        "Una lámina reservada para trabajo de escaparate: themes, experiencias de compra y aplicaciones de Shopify.",
+        "Frontend en siete tiendas Shopify: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun y NOIRFONCE.",
       description:
-        "Esta demostración ocupa el lugar de un desarrollo de comercio de extremo a extremo — la interfaz pública, la aplicación de Shopify que hay detrás y un frontend que tiene que seguir siendo rápido mientras habla con el resto del stack. Aquí no se nombra ningún cliente. La estructura está lista para un caso real.",
+        "La tienda pública, en Liquid, React y TypeScript. Siete marcas, un trabajo: el storefront tiene que seguir rápido mientras habla con el checkout, las apps y los sistemas que hay detrás del tema.",
       focus: [
-        "Experiencias de escaparate",
-        "Aplicaciones públicas y privadas de Shopify",
-        "Ingeniería de theme y frontend",
+        "Temas Liquid y la UI del storefront",
+        "React y TypeScript en el escaparate",
+        "GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun, NOIRFONCE",
       ],
       stack: [...projects[0].stack],
       plate: "storefront",
@@ -440,14 +584,15 @@ const es: Copy = {
       slug: "enterprise-integrations",
       index: "02",
       category: "Integraciones de sistemas",
-      title: "Integraciones de sistemas empresariales",
-      summary: "Una lámina reservada para el trabajo de conectar Shopify con sistemas ERP y CRM.",
+      title: "Sincronización ERP",
+      summary:
+        "Un contrato — pedidos, productos, stock, clientes y URL de seguimiento — contra SAP, Business Central, Holded y AS/400.",
       description:
-        "Esta demostración describe el tipo de integración que construyo: contratos REST y GraphQL, webhooks y servicios de AWS — Lambda, DynamoDB, SQS — que llevan datos entre una tienda y los sistemas que la rodean. Cifras, clientes y resultados se añadirán con un proyecto real.",
+        "Shopify no lleva la contabilidad. Pedidos, productos, stock, clientes y la URL de seguimiento pasan a SAP, Microsoft Dynamics 365 Business Central, Holded y AS/400 por REST, GraphQL, webhooks y colas en Lambda y SQS. El mismo payload, cuatro sistemas.",
       focus: [
-        "Conexiones con ERP y CRM",
-        "Contratos REST y GraphQL",
-        "Colas, webhooks y funciones serverless",
+        "Pedidos, productos, stock, clientes y URL de seguimiento",
+        "SAP, Business Central, Holded y AS/400",
+        "REST, GraphQL, webhooks, Lambda y SQS",
       ],
       stack: [...projects[1].stack],
       plate: "integration",
@@ -455,26 +600,28 @@ const es: Copy = {
     {
       slug: "shopify-pos-retail",
       index: "03",
-      category: "Shopify POS y retail",
-      title: "Shopify POS y soluciones de retail",
-      summary: "Una lámina reservada para hardware, configuración y extensiones a medida en la tienda.",
+      category: "Shopify POS",
+      title: "Tienda física",
+      summary:
+        "Hardware de POS para SAIGU, Beatriz Furest, Polo Club y Maksu, más la pantalla de caja, los recibos, las tarjetas regalo y Paytef.",
       description:
-        "Esta demostración es la parte de retail de la misma práctica: hardware de Shopify POS en una tienda física, la configuración que lo rodea y las extensiones que conectan el mostrador con los sistemas de detrás. Se sustituirá por un encargo real.",
+        "El mostrador es el otro extremo del mismo stack. Hardware de Shopify POS instalado y puesto en marcha en SAIGU (Barcelona, Mallorca y Bilbao), Beatriz Furest, Polo Club y Maksu. En software: una extensión de POS para la pantalla de caja, plantillas de recibo y tarjetas regalo, datáfonos Paytef con la puesta en marcha pendiente, y la app Tax Free migrada a Polaris.",
       focus: [
-        "Instalación y configuración de hardware POS",
-        "Extensiones POS a medida",
-        "Integraciones de sistemas de retail",
+        "Hardware de POS en SAIGU, Beatriz Furest, Polo Club y Maksu",
+        "Pantalla de caja, plantillas de recibo y tarjetas regalo",
+        "Datáfonos Paytef, puesta en marcha pendiente",
+        "App Tax Free migrada a Polaris",
       ],
       stack: [...projects[2].stack],
       plate: "retail",
     },
   ],
   plates: {
-    storefront: { title: "Comercio y Shopify", code: "LÁMINA 01  /  ESCAPARATE" },
-    integration: { title: "Integraciones empresariales", code: "LÁMINA 02  /  BUS DE SEÑAL" },
-    retail: { title: "Shopify POS y retail", code: "LÁMINA 03  /  MOSTRADOR" },
+    storefront: { title: "Escaparates Shopify", code: "CASO 01  /  ESCAPARATE" },
+    integration: { title: "Sincronización ERP", code: "CASO 02  /  BUS DE SEÑAL" },
+    retail: { title: "Tienda física", code: "CASO 03  /  MOSTRADOR" },
   },
-  plateMark: "CONCEPTUAL",
+  plateMark: "CASO",
   lab: {
     kicker: "Laboratorio",
     line1: "Campo",
@@ -506,15 +653,14 @@ const es: Copy = {
   footer: "Full stack / Shopify POS",
   work: {
     index: "Índice",
-    plate: "Lámina",
-    conceptual: "Demostración conceptual",
+    plate: "Caso",
+    conceptual: "Caso",
     category: "Categoría",
-    reserves: "Lo que reserva esta lámina",
+    reserves: "Alcance",
     stack: "Stack",
-    disclaimer:
-      "Esta página no lleva cliente, cifra ni resultado. Es un hueco del portafolio — un dibujo del trabajo, listo para cambiarse por un caso real.",
-    all: "← Todas las láminas",
-    next: "Siguiente lámina",
+    disclaimer: "Hecho en Jungle Rocket. El dibujo es la lámina; el texto es el encargo.",
+    all: "← Todos los casos",
+    next: "Siguiente caso",
     nav: "Proyecto",
   },
   notFound: {

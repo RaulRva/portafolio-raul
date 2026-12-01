@@ -18,14 +18,14 @@ export function Portrait({ locale }: { locale: Locale }) {
   const copy = getCopy(locale).about
   return (
     <figure>
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#d8d1c3]">
+      <div className="relative aspect-square overflow-hidden bg-paper">
         {portraitSrc ? (
           <Image
             src={portraitSrc}
             alt={copy.portraitAlt}
             fill
             sizes="(min-width: 1024px) 32vw, 90vw"
-            className="object-cover"
+            className="origin-center scale-110 object-cover [clip-path:circle(50%)]"
           />
         ) : (
           <div className="absolute inset-0 grid place-items-center">

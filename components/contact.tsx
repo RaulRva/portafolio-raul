@@ -22,13 +22,8 @@ export function Contact({ locale }: { locale: Locale }) {
     },
     {
       label: copy.linkedin,
-      value: contact.linkedin ? copy.profile : copy.empty,
+      value: contact.linkedinName,
       href: contact.linkedin,
-    },
-    {
-      label: copy.github,
-      value: contact.github ? copy.profile : copy.empty,
-      href: contact.github,
     },
   ]
   const sectionRef = useRef<HTMLElement>(null)
@@ -195,7 +190,7 @@ export function Contact({ locale }: { locale: Locale }) {
           </button>
         </div>
 
-        <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {slots.map((slot) => (
             <div key={slot.label}>
               <dt className="font-mono text-[10px] tracking-[0.2em] text-ink/45 uppercase">{slot.label}</dt>

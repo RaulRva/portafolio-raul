@@ -1,4 +1,5 @@
 import { SectionIndex } from "@/components/section-index"
+import { Storefronts } from "@/components/storefronts"
 import { Timeline } from "@/components/timeline"
 import { getCopy } from "@/lib/copy"
 import type { Locale } from "@/lib/locale"
@@ -42,6 +43,49 @@ export function Experience({ locale }: { locale: Locale }) {
             </article>
           ))}
         </Timeline>
+      </div>
+
+      <div className="mt-8 border-t border-ink/15">
+        {copy.groups.map((group) => (
+          <article key={group.index} className="border-b border-ink/15 py-16">
+            <div className="grid items-end gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] tracking-[0.18em] text-ink/50 uppercase">
+                  <span className="text-ink">{group.index}</span>
+                  <span className="mx-3 opacity-40" aria-hidden>
+                    /
+                  </span>
+                  {copy.scope}
+                </p>
+                <h3 className="mt-3 max-w-[12ch] font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.84] font-extrabold tracking-[-0.04em] uppercase">
+                  {group.title}
+                </h3>
+              </div>
+              <p className="max-w-[32ch] text-sm leading-relaxed text-ink/70 lg:col-span-4 lg:col-start-9 lg:mb-2">
+                {group.note}
+              </p>
+            </div>
+
+            {group.sites.length > 0 ? (
+              <div className="mt-12">
+                <Storefronts sites={group.sites} label={group.title} openLabel={copy.openSite} capture={copy.capture} />
+              </div>
+            ) : null}
+
+            {group.items.length > 0 ? (
+              <ul className="mt-12">
+                {group.items.map((item) => (
+                  <li key={item.system} className="grid gap-2 border-t border-ink/15 py-5 md:grid-cols-12 md:gap-8">
+                    <p className="font-display text-[clamp(1.25rem,2vw,1.7rem)] leading-[0.95] font-bold tracking-[-0.03em] uppercase md:col-span-5">
+                      {item.system}
+                    </p>
+                    <p className="text-sm leading-relaxed text-ink/75 md:col-span-7 md:pt-1">{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </article>
+        ))}
       </div>
     </section>
   )
