@@ -8,11 +8,13 @@ export function Storefronts({
   label,
   openLabel,
   capture,
+  more,
 }: {
   sites: Storefront[]
   label: string
   openLabel: string
   capture: string
+  more: string
 }) {
   const [active, setActive] = useState(0)
   const site = sites[active] ?? sites[0]
@@ -45,6 +47,9 @@ export function Storefronts({
             </button>
           )
         })}
+        <p className="border-b border-ink/15 py-3 font-mono text-[11px] tracking-[0.16em] text-ink/45 uppercase">
+          {more}
+        </p>
       </div>
 
       <figure className="border border-ink bg-ink text-paper lg:col-span-8">

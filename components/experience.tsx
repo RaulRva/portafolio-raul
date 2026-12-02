@@ -68,7 +68,13 @@ export function Experience({ locale }: { locale: Locale }) {
 
             {group.sites.length > 0 ? (
               <div className="mt-12">
-                <Storefronts sites={group.sites} label={group.title} openLabel={copy.openSite} capture={copy.capture} />
+                <Storefronts
+                  sites={group.sites}
+                  label={group.title}
+                  openLabel={copy.openSite}
+                  capture={copy.capture}
+                  more={copy.moreStores}
+                />
               </div>
             ) : null}
 

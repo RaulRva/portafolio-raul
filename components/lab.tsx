@@ -5,34 +5,49 @@ import { SectionIndex } from "@/components/section-index"
 import { getCopy } from "@/lib/copy"
 import type { Locale } from "@/lib/locale"
 
-type NodeId = "shopify" | "pos" | "api" | "erp" | "crm" | "lambda" | "sqs"
+type NodeId = "shopify" | "pos" | "gateway" | "handler" | "dynamo" | "lambda" | "dlq" | "erp" | "crm" | "junction"
 
 type FieldNode = {
   id: NodeId
   label: string
   x: number
   y: number
+  labelAt?: "above" | "right" | "left"
+}
+
+type FieldEdge = {
+  from: NodeId
+  to: NodeId
+  fail?: boolean
 }
 
 const NODES: FieldNode[] = [
-  { id: "shopify", label: "Shopify", x: 0.16, y: 0.3 },
-  { id: "pos", label: "POS", x: 0.2, y: 0.72 },
-  { id: "api", label: "API", x: 0.48, y: 0.46 },
-  { id: "erp", label: "ERP", x: 0.8, y: 0.24 },
-  { id: "crm", label: "CRM", x: 0.82, y: 0.62 },
-  { id: "lambda", label: "Lambda", x: 0.58, y: 0.78 },
-  { id: "sqs", label: "SQS", x: 0.34, y: 0.16 },
+  { id: "shopify", label: "Shopify", x: 0.11, y: 0.3 },
+  { id: "pos", label: "POS", x: 0.11, y: 0.7 },
+  { id: "gateway", label: "API Gateway", x: 0.28, y: 0.5 },
+  { id: "handler", label: "Handler", x: 0.42, y: 0.5 },
+  { id: "dynamo", label: "DynamoDB", x: 0.56, y: 0.5 },
+  { id: "lambda", label: "Lambda", x: 0.64, y: 0.46 },
+  { id: "junction", label: "", x: 0.8, y: 0.46 },
+  { id: "erp", label: "ERP", x: 0.8, y: 0.2 },
+  { id: "crm", label: "CRM", x: 0.8, y: 0.8, labelAt: "right" },
+  { id: "dlq", label: "DLQ", x: 0.64, y: 0.68, labelAt: "left" },
 ]
 
-const EDGES: [NodeId, NodeId][] = [
-  ["shopify", "api"],
-  ["pos", "api"],
-  ["shopify", "pos"],
-  ["api", "erp"],
-  ["api", "crm"],
-  ["api", "lambda"],
-  ["lambda", "sqs"],
+const EDGES: FieldEdge[] = [
+  { from: "shopify", to: "gateway" },
+  { from: "pos", to: "gateway" },
+  { from: "gateway", to: "handler" },
+  { from: "handler", to: "dynamo" },
+  { from: "dynamo", to: "lambda" },
+  { from: "lambda", to: "junction" },
+  { from: "junction", to: "erp" },
+  { from: "junction", to: "crm" },
+  { from: "lambda", to: "dlq", fail: true },
+  { from: "dlq", to: "junction" },
 ]
+
+const SOURCES = NODES.filter((node) => node.id !== "junction")
 
 export function Lab({ locale }: { locale: Locale }) {
   const copy = getCopy(locale).lab
@@ -97,25 +112,43 @@ export function Lab({ locale }: { locale: Locale }) {
       }
 
       const seconds = now / 1000
-      const cycle = NODES[Math.floor(seconds / 2.6) % NODES.length]
+      const cycle = SOURCES[Math.floor(seconds / 2.6) % SOURCES.length]
       const active = pinned.current ?? hovered.current ?? (pointer.current.inside ? null : cycle.id)
 
       const mono =
         getComputedStyle(document.documentElement).getPropertyValue("--font-mono-family").trim() ||
         "ui-monospace, monospace"
 
-      for (const [from, to] of EDGES) {
-        const a = positions.get(from)
-        const b = positions.get(to)
+      for (const edge of EDGES) {
+        const a = positions.get(edge.from)
+        const b = positions.get(edge.to)
         if (!a || !b) continue
-        const hot = active === from || active === to
-        context.strokeStyle = hot ? "rgba(214,255,58,0.9)" : "rgba(231,225,214,0.28)"
+        const hot = active === edge.from || active === edge.to
+        context.strokeStyle = edge.fail
+          ? hot
+            ? "rgba(214,255,58,0.9)"
+            : "rgba(231,225,214,0.45)"
+          : hot
+            ? "rgba(214,255,58,0.9)"
+            : "rgba(231,225,214,0.28)"
         context.lineWidth = hot ? 1.5 : 1
+        context.setLineDash(edge.fail ? [5, 5] : [])
         context.beginPath()
         context.moveTo(a.x, a.y)
         context.lineTo(b.x, a.y)
         context.lineTo(b.x, b.y)
         context.stroke()
+        context.setLineDash([])
+
+        if (edge.fail) {
+          context.fillStyle = hot ? "#d6ff3a" : "#a39e94"
+          context.font = `500 10px ${mono}`
+          context.textAlign = "left"
+          context.textBaseline = "middle"
+          context.fillText("FAIL", a.x + 16, (a.y + b.y) / 2)
+          context.textAlign = "left"
+          context.textBaseline = "alphabetic"
+        }
 
         if (hot && !reduced) {
           const phase = (seconds * 0.28) % 1
@@ -130,14 +163,24 @@ export function Lab({ locale }: { locale: Locale }) {
         const point = positions.get(node.id)
         if (!point) continue
         const hot = node.id === active
-        context.strokeStyle = hot ? "#d6ff3a" : "#e7e1d6"
+        const junction = node.id === "junction"
+        const size = junction ? 5 : 8
+        context.strokeStyle = hot || junction ? "#d6ff3a" : "#e7e1d6"
         context.lineWidth = 1
-        context.strokeRect(point.x - 8, point.y - 8, 16, 16)
-        if (hot) context.fillRect(point.x - 2.5, point.y - 2.5, 5, 5)
-        context.fillStyle = hot ? "#d6ff3a" : "#a39e94"
-        context.font = `500 11px ${mono}`
-        context.textBaseline = "bottom"
-        context.fillText(node.label.toUpperCase(), point.x + 14, point.y - 8)
+        context.strokeRect(point.x - size, point.y - size, size * 2, size * 2)
+        if (hot || junction) context.fillRect(point.x - 2.5, point.y - 2.5, 5, 5)
+        if (!junction) {
+          const place = node.labelAt ?? "above"
+          context.fillStyle = hot ? "#d6ff3a" : "#a39e94"
+          context.font = `500 11px ${mono}`
+          context.textAlign = place === "right" ? "left" : place === "left" ? "right" : "center"
+          context.textBaseline = place === "above" ? "bottom" : "middle"
+          const labelX = place === "right" ? point.x + 16 : place === "left" ? point.x - 16 : point.x
+          const labelY = place === "above" ? point.y - 16 : point.y
+          context.fillText(node.label.toUpperCase(), labelX, labelY)
+          context.textAlign = "left"
+          context.textBaseline = "alphabetic"
+        }
       }
 
       if (pointer.current.inside) {
@@ -158,7 +201,7 @@ export function Lab({ locale }: { locale: Locale }) {
     const hit = (x: number, y: number) => {
       let best: NodeId | null = null
       let bestDistance = 56
-      for (const node of NODES) {
+      for (const node of SOURCES) {
         const point = positions.get(node.id)
         if (!point) continue
         const distance = Math.hypot(point.x - x, point.y - y)
@@ -254,7 +297,7 @@ export function Lab({ locale }: { locale: Locale }) {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={copy.hold}>
-        {NODES.map((node) => {
+        {SOURCES.map((node) => {
           const on = pressed === node.id
           return (
             <button

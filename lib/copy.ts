@@ -69,6 +69,7 @@ export type Copy = {
     scope: string
     openSite: string
     capture: string
+    moreStores: string
     groups: {
       index: string
       title: string
@@ -132,7 +133,7 @@ const en: Copy = {
   meta: {
     title: "Raúl Rivera — Full Stack Developer & Shopify POS Specialist",
     description:
-      "Full stack developer in Badalona. I build Shopify and Shopify POS products, APIs and the AWS integrations that connect them.",
+      "Full stack developer in Badalona. Web applications, APIs and integrations between Shopify, ERP and CRM, on React, TypeScript, Node.js, Python and AWS.",
     jobTitle: profile.role,
   },
   nav: nav.map((item) => ({ id: item.id, label: item.label })),
@@ -201,11 +202,12 @@ const en: Copy = {
     scope: "Scope",
     openSite: "Open site",
     capture: "Homepage capture. The shop does not allow an embedded frame.",
+    moreStores: "And other stores.",
     groups: [
       {
         index: "01",
         title: "Frontend web",
-        note: "Storefronts in Liquid, React and TypeScript.",
+        note: "Some of the stores, built in Liquid, React and TypeScript. There are more.",
         sites: storefronts.map((site) => ({ ...site })),
         items: [],
       },
@@ -236,7 +238,7 @@ const en: Copy = {
           {
             system: "Hardware installation",
             detail:
-              "Shopify POS hardware installed and brought online for SAIGU (Barcelona, Mallorca and Bilbao), Beatriz Furest, Polo Club and Maksu.",
+              "Shopify POS hardware installed and brought online in some of the stores, including SAIGU (Barcelona, Mallorca and Bilbao), Beatriz Furest, Polo Club and Maksu.",
           },
           {
             system: "Shopify POS",
@@ -284,11 +286,11 @@ const en: Copy = {
     kicker: "Laboratory",
     line1: "Signal",
     accent: "field.",
-    lede: "A working sketch of an integration: platforms as nodes, APIs as edges, a signal that has to arrive intact. Move across the field. The nearest system becomes the source.",
+    lede: "Shopify or POS, then API Gateway, the Lambda handler and DynamoDB. Lambda goes straight to where ERP and CRM meet. If it fails, a dashed line carries the message to the DLQ, and the DLQ returns it to that same point.",
     routes: "Orthogonal routes",
     source: "SOURCE",
     idle: "SOURCE  —",
-    diagram: "Interactive diagram linking Shopify, POS, API, ERP, CRM, Lambda and SQS.",
+    diagram: "Flow from Shopify and POS through API Gateway, a Lambda handler and DynamoDB. Lambda reaches the ERP and CRM junction directly. On failure a dashed line goes to the DLQ, then back to that junction.",
     hold: "Hold a system as the signal source",
   },
   contact: {
@@ -339,7 +341,7 @@ const es: Copy = {
   meta: {
     title: "Raúl Rivera — Desarrollador full stack y especialista en Shopify POS",
     description:
-      "Desarrollador full stack en Badalona. Construyo productos de Shopify y Shopify POS, APIs y las integraciones en AWS que los conectan.",
+      "Desarrollador full stack en Badalona. Aplicaciones web, APIs e integraciones entre Shopify, ERP y CRM, con React, TypeScript, Node.js, Python y AWS.",
     jobTitle: "Desarrollador full stack y especialista en Shopify POS",
   },
   nav: [
@@ -362,7 +364,7 @@ const es: Copy = {
     roleA: "Desarrollador full stack",
     roleB: "y especialista en Shopify POS",
     statement:
-      "Construyo productos digitales, conecto sistemas complejos y convierto retos técnicos en soluciones que escalan.",
+      "Me interesa construir productos tecnológicos escalables, resolver problemas complejos de integración y participar en decisiones técnicas y de arquitectura.",
     locationLabel: "Ubicación",
     availableLabel: "Disponible para proyectos",
     buildingLabel: "Ahora mismo",
@@ -376,10 +378,9 @@ const es: Copy = {
     lead: "Construyo",
     accent: "sistemas.",
     paragraphs: [
-      "Diseño y construyo aplicaciones web, APIs y los enlaces entre ellas. Los problemas que me interesan están en el medio: un escaparate, un back office y un servicio en la nube que tienen que comportarse como un solo producto.",
-      "En Jungle Rocket construyo tiendas y aplicaciones de Shopify, y las conecto con sistemas ERP y CRM mediante REST, GraphQL y AWS — Lambda, DynamoDB y SQS.",
-      "El mismo trabajo llega ahora a la tienda física. Instalo y configuro hardware de Shopify POS, y desarrollo las extensiones y las integraciones de retail que una tienda necesita.",
-      "Me importa el límite tanto como la función: qué debe ser síncrono, qué pertenece a una cola y qué decisión seguirá en pie dentro de un año.",
+      "Desarrollador full stack con experiencia en el diseño y desarrollo de aplicaciones web, APIs e integraciones entre plataformas empresariales. Especializado en React, TypeScript, Node.js y Python, con experiencia profesional en bases de datos relacionales y NoSQL, arquitecturas serverless y servicios cloud de AWS.",
+      "He trabajado desarrollando soluciones end-to-end, conectando Shopify con sistemas ERP y CRM mediante APIs, AWS Lambda, DynamoDB y SQS. También cuento con experiencia en Docker, PostgreSQL, Next.js, Supabase y configuración de pipelines CI/CD.",
+      "Me interesa construir productos tecnológicos escalables, resolver problemas complejos de integración y participar en decisiones técnicas y de arquitectura.",
     ],
     role: "Desarrollador full stack y especialista en Shopify POS",
     based: "Base",
@@ -467,34 +468,39 @@ const es: Copy = {
     roles: [
       {
         index: "01",
-        dates: "2023 — Actualidad",
+        dates: "ene. 2023 — Actualidad",
         title: "Desarrollador full stack",
         focus: [
-          "Temas y storefront en Liquid, React y TypeScript",
-          "Apps públicas y privadas sobre la Admin API, con webhooks",
-          "Pedidos, productos, stock, clientes y URL de seguimiento contra el ERP, por REST, GraphQL y colas en Lambda y SQS",
-          "Checkout UI extensions, Cart Transform y Shopify Functions",
+          "Desarrollo frontend de tiendas online",
+          "Desarrollo de aplicaciones públicas y privadas para Shopify",
+          "Integración de Shopify con sistemas externos mediante APIs, GraphQL y webhooks",
+          "Desarrollo de integraciones con AWS utilizando Lambda, DynamoDB y SQS",
+          "Configuración y mantenimiento de pipelines CI/CD",
         ],
       },
       {
         index: "02",
-        dates: "2025 — Actualidad",
-        title: "Especialista en Shopify POS",
+        dates: "feb. 2025 — Actualidad",
+        title: "Especialista POS",
         focus: [
-          "Instalación y configuración del hardware de Shopify POS",
-          "Extensiones de POS: pantalla de caja, recibos y tarjetas regalo",
-          "Datáfonos Paytef contra el POS, y la app Tax Free migrada a Polaris",
+          "Instalación, configuración e integración de hardware y software de Shopify POS en tiendas físicas",
+          "Desarrollo de aplicaciones y extensiones personalizadas para ampliar las funcionalidades de Shopify POS",
+          "Integración de Shopify con sistemas externos, como ERP y otras plataformas empresariales",
+          "Desarrollo de soluciones con JavaScript, TypeScript, React, Node.js y las APIs de Shopify",
+          "Resolución de incidencias técnicas y optimización de los procesos de venta y la operativa en tienda",
+          "Conectar el ecosistema digital de Shopify con las necesidades del retail físico",
         ],
       },
     ],
     scope: "Ámbito",
     openSite: "Abrir sitio",
     capture: "Captura de la portada. La tienda no permite incrustar el sitio.",
+    moreStores: "Y otras tiendas.",
     groups: [
       {
         index: "01",
         title: "Desarrollo web frontend",
-        note: "Storefront en Liquid, React y TypeScript.",
+        note: "Algunas de las tiendas, en Liquid, React y TypeScript. Hay más.",
         sites: storefronts.map((site) => ({ ...site })),
         items: [],
       },
@@ -525,7 +531,7 @@ const es: Copy = {
           {
             system: "Montaje de hardware",
             detail:
-              "Hardware de Shopify POS instalado y puesto en marcha en SAIGU (Barcelona, Mallorca y Bilbao), Beatriz Furest, Polo Club y Maksu.",
+              "Hardware de Shopify POS instalado y puesto en marcha en algunas de las tiendas, entre ellas SAIGU (Barcelona, Mallorca y Bilbao), Beatriz Furest, Polo Club y Maksu.",
           },
           {
             system: "Shopify POS",
@@ -569,13 +575,13 @@ const es: Copy = {
       category: "Frontend",
       title: "Escaparates Shopify",
       summary:
-        "Frontend en siete tiendas Shopify: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun y NOIRFONCE.",
+        "Algunos de los proyectos de frontend: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun y NOIRFONCE, entre otros.",
       description:
-        "La tienda pública, en Liquid, React y TypeScript. Siete marcas, un trabajo: el storefront tiene que seguir rápido mientras habla con el checkout, las apps y los sistemas que hay detrás del tema.",
+        "La tienda pública, en Liquid, React y TypeScript. Estas marcas son solo una parte. El storefront tiene que seguir rápido mientras habla con el checkout, las apps y los sistemas que hay detrás del tema.",
       focus: [
         "Temas Liquid y la UI del storefront",
         "React y TypeScript en el escaparate",
-        "GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun, NOIRFONCE",
+        "Algunas de las tiendas: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun y NOIRFONCE, entre otras",
       ],
       stack: [...projects[0].stack],
       plate: "storefront",
@@ -603,11 +609,11 @@ const es: Copy = {
       category: "Shopify POS",
       title: "Tienda física",
       summary:
-        "Hardware de POS para SAIGU, Beatriz Furest, Polo Club y Maksu, más la pantalla de caja, los recibos, las tarjetas regalo y Paytef.",
+        "Hardware de POS en algunas de las tiendas, entre ellas SAIGU, Beatriz Furest, Polo Club y Maksu, más la pantalla de caja, los recibos, las tarjetas regalo y Paytef.",
       description:
-        "El mostrador es el otro extremo del mismo stack. Hardware de Shopify POS instalado y puesto en marcha en SAIGU (Barcelona, Mallorca y Bilbao), Beatriz Furest, Polo Club y Maksu. En software: una extensión de POS para la pantalla de caja, plantillas de recibo y tarjetas regalo, datáfonos Paytef con la puesta en marcha pendiente, y la app Tax Free migrada a Polaris.",
+        "El mostrador es el otro extremo del mismo stack. Hardware de Shopify POS instalado y puesto en marcha en algunas de las tiendas, entre ellas SAIGU (Barcelona, Mallorca y Bilbao), Beatriz Furest, Polo Club y Maksu. En software: una extensión de POS para la pantalla de caja, plantillas de recibo y tarjetas regalo, datáfonos Paytef con la puesta en marcha pendiente, y la app Tax Free migrada a Polaris.",
       focus: [
-        "Hardware de POS en SAIGU, Beatriz Furest, Polo Club y Maksu",
+        "Hardware de POS en algunas de las tiendas, entre ellas SAIGU, Beatriz Furest, Polo Club y Maksu",
         "Pantalla de caja, plantillas de recibo y tarjetas regalo",
         "Datáfonos Paytef, puesta en marcha pendiente",
         "App Tax Free migrada a Polaris",
@@ -626,11 +632,11 @@ const es: Copy = {
     kicker: "Laboratorio",
     line1: "Campo",
     accent: "de señal.",
-    lede: "Un esquema de una integración: plataformas como nodos, APIs como aristas, una señal que tiene que llegar intacta. Muévete por el campo. El sistema más cercano se convierte en la fuente.",
+    lede: "Shopify o POS, luego API Gateway, el Lambda handler y DynamoDB. Lambda va directo a donde se unen ERP y CRM. Si falla, una línea discontinua lleva el mensaje a la DLQ, y la DLQ lo devuelve a ese mismo punto.",
     routes: "Rutas ortogonales",
     source: "FUENTE",
     idle: "FUENTE  —",
-    diagram: "Diagrama interactivo que une Shopify, POS, API, ERP, CRM, Lambda y SQS.",
+    diagram: "Flujo desde Shopify y POS por API Gateway, un Lambda handler y DynamoDB. Lambda llega directo a la unión de ERP y CRM. Si falla, una línea discontinua va a la DLQ y de la DLQ vuelve a esa unión.",
     hold: "Fija un sistema como fuente de la señal",
   },
   contact: {

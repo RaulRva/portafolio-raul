@@ -13,16 +13,15 @@ export const profile = {
   countryLine: "Barcelona, Spain",
   coordinates: "41.45°N / 2.25°E",
   statement:
-    "I build digital products, connect complex systems and turn technical challenges into scalable solutions.",
+    "I want to build scalable technology products, solve complex integration problems and take part in technical and architecture decisions.",
   availability: "Yes",
   building: "Shopify POS & integrations",
 } as const
 
 export const about = [
-  "I design and build web applications, APIs and the links between them. The problems I like sit in the middle: a storefront, a back office and a cloud service that have to behave as one product.",
-  "At Jungle Rocket I build Shopify storefronts and applications, and I connect them to ERP and CRM systems through REST, GraphQL and AWS — Lambda, DynamoDB and SQS.",
-  "The same work now reaches the shop floor. I install and configure Shopify POS hardware, and I develop the extensions and retail integrations a physical store needs.",
-  "I care about the boundary as much as the feature: what should be synchronous, what belongs in a queue, and which decision will still hold a year from now.",
+  "Full stack developer with experience designing and building web applications, APIs and integrations between enterprise platforms. Specialized in React, TypeScript, Node.js and Python, with professional experience in relational and NoSQL databases, serverless architectures and AWS cloud services.",
+  "I build end-to-end solutions, connecting Shopify with ERP and CRM systems through APIs, AWS Lambda, DynamoDB and SQS. I also work with Docker, PostgreSQL, Next.js, Supabase and CI/CD pipelines.",
+  "I want to build scalable technology products, solve complex integration problems and take part in technical and architecture decisions.",
 ] as const
 
 export const qualities = [
@@ -136,23 +135,27 @@ export const company = {
 export const roles: Role[] = [
   {
     index: "01",
-    dates: "2023 — Present",
+    dates: "Jan 2023 — Present",
     title: "Full Stack Developer",
     focus: [
-      "Shopify themes and storefronts in Liquid, React and TypeScript",
-      "Public and private apps on the Admin API, with webhooks",
-      "Orders, products, stock, customers and tracking URLs synced to the ERP over REST, GraphQL and queues on Lambda and SQS",
-      "Checkout UI extensions, Cart Transform and Shopify Functions",
+      "Frontend development of online stores",
+      "Public and private applications for Shopify",
+      "Shopify integrations with external systems through APIs, GraphQL and webhooks",
+      "AWS integrations with Lambda, DynamoDB and SQS",
+      "Setup and maintenance of CI/CD pipelines",
     ],
   },
   {
     index: "02",
-    dates: "2025 — Present",
-    title: "Shopify POS Specialist",
+    dates: "Feb 2025 — Present",
+    title: "POS Specialist",
     focus: [
-      "Installation and configuration of Shopify POS hardware",
-      "POS UI extensions: checkout screen, receipts and gift cards",
-      "Paytef card terminals against POS, and the Tax Free app migrated to Polaris",
+      "Installation, configuration and integration of Shopify POS hardware and software in physical stores",
+      "Custom applications and extensions that extend Shopify POS",
+      "Integration of Shopify with external systems, including ERP and other enterprise platforms",
+      "Solutions in JavaScript, TypeScript, React, Node.js and the Shopify APIs",
+      "Technical incident resolution, and optimization of in-store sales and operations",
+      "Connect Shopify’s digital ecosystem with what a physical store needs",
     ],
   },
 ]
@@ -195,13 +198,13 @@ export const projects: Project[] = [
     category: "Frontend",
     title: "Shopify storefronts",
     summary:
-      "Frontend on seven Shopify shops: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun and NOIRFONCE.",
+      "Some of the frontend projects: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun and NOIRFONCE, among others.",
     description:
-      "The public shop, in Liquid, React and TypeScript. Seven brands, one job: the storefront has to stay fast while it talks to checkout, the apps and the systems behind the theme.",
+      "The public shop, in Liquid, React and TypeScript. These are some of the brands. The storefront has to stay fast while it talks to checkout, the apps and the systems behind the theme.",
     focus: [
       "Liquid themes and storefront UI",
       "React and TypeScript on the storefront",
-      "GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun, NOIRFONCE",
+      "Some of the stores: GIGI Studios, ATLANT, Cold Culture, Simorra, HOKO, Hannun and NOIRFONCE, among others",
     ],
     stack: ["Shopify", "Liquid", "React", "TypeScript"],
     plate: "storefront",
@@ -229,11 +232,11 @@ export const projects: Project[] = [
     category: "Shopify POS",
     title: "Shop floor",
     summary:
-      "POS hardware for SAIGU, Beatriz Furest, Polo Club and Maksu, plus the checkout screen, receipts, gift cards and Paytef.",
+      "POS hardware in some of the stores, including SAIGU, Beatriz Furest, Polo Club and Maksu, plus the checkout screen, receipts, gift cards and Paytef.",
     description:
-      "The counter is the other end of the same stack. Shopify POS hardware installed and brought online for SAIGU (Barcelona, Mallorca and Bilbao), Beatriz Furest, Polo Club and Maksu. On the software side: a POS UI extension for the checkout screen, receipt templates and gift cards, Paytef card terminals with launch still pending, and the Tax Free app migrated to Polaris.",
+      "The counter is the other end of the same stack. Shopify POS hardware installed and brought online in some of the stores, including SAIGU (Barcelona, Mallorca and Bilbao), Beatriz Furest, Polo Club and Maksu. On the software side: a POS UI extension for the checkout screen, receipt templates and gift cards, Paytef card terminals with launch still pending, and the Tax Free app migrated to Polaris.",
     focus: [
-      "POS hardware at SAIGU, Beatriz Furest, Polo Club and Maksu",
+      "POS hardware in some of the stores, including SAIGU, Beatriz Furest, Polo Club and Maksu",
       "Checkout screen, receipt templates and gift cards",
       "Paytef terminals, launch still pending",
       "Tax Free app migrated to Polaris",

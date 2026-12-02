@@ -75,34 +75,53 @@ function PlateStorefront(labels: PlateLabels) {
 }
 
 function PlateIntegration(labels: PlateLabels) {
-  const nodes = [
-    { label: "SHOPIFY", x: 150, y: 200 },
-    { label: "POS", x: 150, y: 470 },
-    { label: "API", x: 420, y: 340 },
-    { label: "ERP", x: 700, y: 180 },
-    { label: "CRM", x: 700, y: 500 },
-    { label: "LAMBDA", x: 420, y: 680 },
-    { label: "SQS", x: 230, y: 840 },
+  const nodes: { label: string; x: number; y: number; place?: "above" | "left" }[] = [
+    { label: "SHOPIFY", x: 130, y: 200, place: "above" },
+    { label: "POS", x: 130, y: 420, place: "above" },
+    { label: "API GATEWAY", x: 320, y: 310 },
+    { label: "HANDLER", x: 320, y: 470 },
+    { label: "DYNAMODB", x: 320, y: 630, place: "left" },
+    { label: "LAMBDA", x: 500, y: 630, place: "above" },
+    { label: "DLQ", x: 500, y: 790, place: "left" },
+    { label: "ERP", x: 720, y: 390 },
+    { label: "CRM", x: 720, y: 870 },
   ]
   return (
     <Sheet {...labels}>
       <path
-        d="M150 200 H420 V340 H700 V180 M420 340 V470 H150 M420 340 H700 V500 M420 340 V680 H230 V840"
+        d="M130 200 H320 V310 M130 420 H320 V310 M320 310 V630 H500"
         fill="none"
         stroke="currentColor"
         strokeOpacity="0.75"
       />
+      <path d="M500 630 H720" fill="none" stroke="currentColor" strokeOpacity="0.75" />
+      <path d="M720 390 V870" fill="none" stroke="currentColor" strokeOpacity="0.75" />
+      <path d="M500 630 V790" fill="none" stroke="currentColor" strokeDasharray="7 6" strokeOpacity="0.75" />
+      <path d="M500 790 H720 V630" fill="none" stroke="currentColor" strokeOpacity="0.75" />
+      <rect x="713" y="623" width="14" height="14" fill="#d6ff3a" />
+      <text x="516" y="710" fill="currentColor" fontSize="12" opacity="0.55">
+        FAIL
+      </text>
       <circle className="signal-dot" r="5" fill="#d6ff3a">
-        <animateMotion
-          dur="8s"
-          repeatCount="indefinite"
-          path="M150 200 H420 V340 H700 V180"
-        />
+        <animateMotion dur="9s" repeatCount="indefinite" path="M130 200 H320 V630 H720" />
       </circle>
       {nodes.map((node) => (
         <g key={node.label}>
-          <rect x={node.x - 7} y={node.y - 7} width="14" height="14" fill={node.label === "API" ? "#d6ff3a" : "none"} stroke={node.label === "API" ? "#d6ff3a" : "currentColor"} />
-          <text x={node.x + 16} y={node.y + 4} fill="currentColor" fontSize="13">
+          <rect
+            x={node.x - 7}
+            y={node.y - 7}
+            width="14"
+            height="14"
+            fill={node.label === "HANDLER" ? "#d6ff3a" : "none"}
+            stroke={node.label === "HANDLER" ? "#d6ff3a" : "currentColor"}
+          />
+          <text
+            x={node.place === "above" ? node.x : node.place === "left" ? node.x - 16 : node.x + 16}
+            y={node.place === "above" ? node.y - 16 : node.y + 4}
+            fill="currentColor"
+            fontSize="13"
+            textAnchor={node.place === "above" ? "middle" : node.place === "left" ? "end" : "start"}
+          >
             {node.label}
           </text>
         </g>
