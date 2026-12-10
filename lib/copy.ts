@@ -227,6 +227,7 @@ const en: Copy = {
           { system: "Holded", detail: "Orders, products, stock, customers and tracking URLs." },
           { system: "ICP", detail: "Pickup points exposed in checkout." },
           { system: "AS/400", detail: "Orders, products, stock, customers and tracking URLs." },
+          { system: "Custom connectors", detail: "Integrations built for the system when no standard connector exists." },
         ],
       },
       {
@@ -520,6 +521,7 @@ const es: Copy = {
           { system: "Holded", detail: "Pedidos, productos, stock, clientes y URL de seguimiento." },
           { system: "ICP", detail: "Puntos de recogida expuestos en el checkout." },
           { system: "AS/400", detail: "Pedidos, productos, stock, clientes y URL de seguimiento." },
+          { system: "Conectores a medida", detail: "Integraciones hechas para el sistema cuando no existe un conector estándar." },
         ],
       },
       {
