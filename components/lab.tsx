@@ -47,7 +47,25 @@ const EDGES: FieldEdge[] = [
   { from: "dlq", to: "junction" },
 ]
 
+const COMPACT: Record<NodeId, { x: number; y: number; labelAt?: FieldNode["labelAt"] }> = {
+  shopify: { x: 0.18, y: 0.1 },
+  pos: { x: 0.18, y: 0.24 },
+  gateway: { x: 0.32, y: 0.17, labelAt: "right" },
+  handler: { x: 0.32, y: 0.34, labelAt: "right" },
+  dynamo: { x: 0.32, y: 0.5, labelAt: "right" },
+  lambda: { x: 0.32, y: 0.66, labelAt: "left" },
+  junction: { x: 0.74, y: 0.66 },
+  erp: { x: 0.74, y: 0.4, labelAt: "right" },
+  crm: { x: 0.74, y: 0.88, labelAt: "left" },
+  dlq: { x: 0.32, y: 0.84, labelAt: "left" },
+}
+
 const SOURCES = NODES.filter((node) => node.id !== "junction")
+
+function layoutFor(width: number) {
+  if (width >= 640) return NODES
+  return NODES.map((node) => ({ ...node, ...COMPACT[node.id] }))
+}
 
 export function Lab({ locale }: { locale: Locale }) {
   const copy = getCopy(locale).lab
@@ -106,8 +124,9 @@ export function Lab({ locale }: { locale: Locale }) {
         context.stroke()
       }
 
+      const layout = layoutFor(width)
       positions.clear()
-      for (const node of NODES) {
+      for (const node of layout) {
         positions.set(node.id, { x: node.x * width, y: node.y * height })
       }
 
@@ -159,7 +178,7 @@ export function Lab({ locale }: { locale: Locale }) {
         }
       }
 
-      for (const node of NODES) {
+      for (const node of layout) {
         const point = positions.get(node.id)
         if (!point) continue
         const hot = node.id === active
@@ -279,7 +298,7 @@ export function Lab({ locale }: { locale: Locale }) {
         </p>
       </div>
 
-      <div className="relative mt-12 h-[72vh] min-h-[440px] border border-paper/20">
+      <div className="relative mt-12 h-[78vh] min-h-[560px] border border-paper/20 md:h-[72vh] md:min-h-[440px]">
         <canvas
           ref={canvasRef}
           className="h-full w-full touch-none"
